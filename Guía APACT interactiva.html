@@ -1,0 +1,676 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Guía APACT interactiva</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: ficha de taller — 20 secciones a la izquierda, perfil APACT fijo a la derecha; una columna en móvil */
+:root{
+  --bg:#f3f4f6; --panel:#ffffff; --ink:#1a1e26; --muted:#5b6270; --line:#d8dbe1; --soft:#eceef2;
+  --amber:#e8a317; --amber-ink:#5c3d00; --amber-soft:#fdf1d6;
+  --good:#2f855a; --good-soft:#e3f3ea; --warn:#b7791f; --warn-soft:#fbf0d9; --bad:#c53030; --bad-soft:#fbe4e4;
+  --f-display:"Archivo", "Helvetica Neue", Arial, sans-serif;
+  --f-body:"Source Sans 3", "Segoe UI", Roboto, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#14171d; --panel:#1c2028; --ink:#e7e9ee; --muted:#9aa1ae; --line:#323844; --soft:#252a34;
+  --amber:#f2b84b; --amber-ink:#f7d79a; --amber-soft:#3a2e14;
+  --good:#5fc58d; --good-soft:#17311f; --warn:#e3b05a; --warn-soft:#352a14; --bad:#f07a7a; --bad-soft:#3a1b1b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14171d; --panel:#1c2028; --ink:#e7e9ee; --muted:#9aa1ae; --line:#323844; --soft:#252a34;
+  --amber:#f2b84b; --amber-ink:#f7d79a; --amber-soft:#3a2e14;
+  --good:#5fc58d; --good-soft:#17311f; --warn:#e3b05a; --warn-soft:#352a14; --bad:#f07a7a; --bad-soft:#3a1b1b; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:1220px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.15}
+.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+header.top{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;border-bottom:4px solid var(--amber);padding-bottom:14px}
+.brand .tag{display:inline-block;font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;background:var(--amber);color:#2a1c00;padding:2px 8px;border-radius:3px;margin-bottom:8px}
+.brand h1{font-size:clamp(26px,4vw,38px);font-weight:800}
+.brand p{margin:4px 0 0;color:var(--muted);max-width:62ch}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 15px var(--f-body);border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 14px;cursor:pointer}
+button:hover{border-color:var(--amber)}
+button.primary{background:var(--amber);border-color:var(--amber);color:#2a1c00}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{border:none;border-bottom:3px solid transparent;border-radius:0;background:none;padding:10px 14px;color:var(--muted);white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--amber)}
+.banner{background:var(--amber-soft);color:var(--ink);border:1px solid var(--amber);border-radius:6px;padding:10px 14px;font-size:15px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:20px;align-items:start}
+@media (max-width:960px){.grid{grid-template-columns:minmax(0,1fr)}}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px}
+.meta label{display:flex;flex-direction:column;font-size:13px;color:var(--muted);gap:4px;font-weight:600;letter-spacing:.02em}
+input[type=text],input[type=date]{font:16px var(--f-body);padding:7px 9px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--ink);width:100%}
+section.sec{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden;scroll-margin-top:calc(env(safe-area-inset-top,0px) + 12px)}
+section.sec.is-na .factors{opacity:.4;pointer-events:none}
+.sec-head{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--soft);border-bottom:1px solid var(--line)}
+.sec-head h2{font-size:20px;display:flex;align-items:center;gap:10px}
+.sec-head h2 .n{font-family:var(--f-mono);background:var(--ink);color:var(--panel);min-width:32px;height:30px;padding:0 4px;display:inline-grid;place-items:center;border-radius:4px;font-size:15px}
+.formula{font-family:var(--f-mono);font-size:14px;color:var(--muted);text-align:right}
+.formula b{color:var(--ink)}
+.sec-sub{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:12px 16px 0}
+.sec-intro{color:var(--muted);margin:0;max-width:75ch;flex:1 1 320px}
+.na-toggle{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--muted);cursor:pointer;white-space:nowrap}
+.na-toggle input{accent-color:var(--amber);width:16px;height:16px}
+details.sec-why{margin:10px 16px 0;border:1px dashed var(--line);border-radius:6px}
+details.sec-why summary{cursor:pointer;padding:8px 12px;font-size:14px;font-weight:700;color:var(--muted);list-style:none}
+details.sec-why summary::before,details.why summary::before{content:"+ ";font-family:var(--f-mono)}
+details.sec-why[open] summary::before,details.why[open] summary::before{content:"− "}
+details.sec-why div{padding:0 12px 12px;font-size:15px}
+details.sec-why p,details.why p{margin:0 0 8px;max-width:75ch}
+.factors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px;padding:14px 16px 16px}
+fieldset.factor{border:1px solid var(--line);border-radius:6px;margin:0;padding:0;min-width:0;display:flex;flex-direction:column}
+fieldset.factor.wide{grid-column:1/-1}
+.f-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:10px 12px 6px}
+.f-head .lg{font-family:var(--f-display);font-weight:700;font-size:16px}
+.f-head small{display:block;color:var(--muted);font-size:13px}
+.nota{font-family:var(--f-mono);font-weight:700;font-size:14px;padding:2px 8px;border-radius:4px;background:var(--amber-soft);color:var(--amber-ink);white-space:nowrap}
+.opts{display:flex;flex-direction:column;padding:0 6px 6px}
+.opt{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 6px;border-radius:5px;cursor:pointer;font-size:15px;line-height:1.3}
+.opt:hover{background:var(--soft)}
+.opt input{margin:0;accent-color:var(--amber);width:17px;height:17px}
+.opt.on{background:var(--amber-soft)}
+.pts{font-family:var(--f-mono);font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.opt.on .pts{color:var(--amber-ink);font-weight:700}
+.grp{display:block;font-size:12px;color:var(--muted);letter-spacing:.03em;text-transform:uppercase}
+.mx-wrap{overflow-x:auto;padding:0 12px 10px}
+table.mx{border-collapse:collapse;font-size:14px;width:100%;min-width:420px}
+table.mx th,table.mx td{border:1px solid var(--line);padding:0;text-align:center}
+table.mx th{font-family:var(--f-body);font-weight:600;font-size:13px;color:var(--muted);padding:6px;background:var(--soft);line-height:1.25}
+table.mx th.rh{text-align:left;color:var(--ink);font-weight:600;background:transparent}
+table.mx button{width:100%;min-height:36px;border:none;border-radius:0;background:transparent;font:700 14px var(--f-mono);color:var(--ink);padding:6px 4px}
+table.mx button:hover{background:var(--soft)}
+table.mx button[aria-pressed="true"]{background:var(--amber);color:#2a1c00}
+table.mx td.x{color:var(--muted);font-family:var(--f-mono);font-size:13px}
+.mx-na{display:flex;gap:6px;align-items:center;padding:0 12px 10px;font-size:14px;color:var(--muted);cursor:pointer}
+.note{font-size:13px;color:var(--muted);padding:0 12px 10px;margin:0}
+details.why{border-top:1px dashed var(--line);margin-top:auto}
+details.why summary{cursor:pointer;padding:8px 12px;font-size:14px;font-weight:600;color:var(--muted);list-style:none}
+details.why div{padding:0 12px 12px;font-size:14.5px}
+.ref{font-size:13px;color:var(--muted);font-style:italic}
+.ref-tbl{border-collapse:collapse;font-size:14px;margin:6px 0 10px}
+.ref-tbl td,.ref-tbl th{border:1px solid var(--line);padding:4px 10px;text-align:left}
+aside.result{position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px);display:flex;flex-direction:column;gap:14px;max-height:calc(100vh - 24px);overflow-y:auto}
+@media (max-width:960px){aside.result{position:static;max-height:none}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px}
+.card h3{font-size:17px;margin-bottom:10px}
+.prof{display:flex;flex-direction:column;gap:3px}
+.prow{display:grid;grid-template-columns:24px minmax(0,1fr) 92px 34px;gap:8px;align-items:center;font-size:13px;padding:2px 4px;border-radius:4px;cursor:pointer;border:none;background:none;text-align:left;font-weight:400}
+.prow:hover{background:var(--soft)}
+.prow .pn{font-family:var(--f-mono);color:var(--muted)}
+.prow .pl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prow .pv{font-family:var(--f-mono);font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.track{position:relative;height:10px;background:var(--soft);border-radius:2px;overflow:hidden}
+.fill{height:100%;border-radius:2px;transition:width .35s ease}
+.tick{position:absolute;top:0;bottom:0;width:1px;background:var(--line)}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;letter-spacing:.02em}
+.p-good{background:var(--good-soft);color:var(--good)} .p-warn{background:var(--warn-soft);color:var(--warn)} .p-bad{background:var(--bad-soft);color:var(--bad)}
+.global{display:flex;align-items:center;gap:14px;border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.global .big{font-family:var(--f-mono);font-size:34px;font-weight:700}
+.recs{margin:0;padding-left:18px;font-size:14.5px;display:flex;flex-direction:column;gap:6px}
+.legend-bands{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:4px;margin-top:10px}
+.theory{display:flex;flex-direction:column;gap:16px;max-width:900px}
+.theory .card p,.theory .card li{max-width:74ch}
+.theory h2{font-size:22px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px}
+.steps li::before{content:counter(s);font-family:var(--f-mono);font-weight:700;background:var(--amber);color:#2a1c00;width:28px;height:28px;border-radius:4px;display:grid;place-items:center}
+.tbl-wrap{overflow-x:auto}
+table.t{border-collapse:collapse;font-size:14.5px;width:100%}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+table.t th{font-family:var(--f-display);font-size:13px;letter-spacing:.03em;color:var(--muted)}
+.biblio li{margin-bottom:6px}
+a{color:inherit;text-decoration-color:var(--amber);text-underline-offset:2px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--panel);padding:8px 16px;border-radius:6px;font-size:14px;z-index:5}
+@media (prefers-reduced-motion:reduce){.fill{transition:none}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <span class="tag">APACT · 20 FACTORES · PUESTOS REPETITIVOS O CÍCLICOS</span>
+      <h1>Guía de observación APACT</h1>
+      <p>Marca lo que observas en el puesto, sección por sección, igual que en la ficha impresa. La página calcula cada nota, arma el perfil del puesto y te explica la teoría detrás de cada criterio.</p>
+    </div>
+    <div class="actions">
+      <button id="btnNew" type="button">Nueva evaluación</button>
+      <button id="btnExample" type="button">Cargar ejemplo</button>
+      <button id="btnCopy" class="primary" type="button">Copiar resumen</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" id="tab-evaluar" aria-selected="true" data-view="evaluar" type="button">Evaluar puesto</button>
+    <button role="tab" id="tab-como" aria-selected="false" data-view="como" type="button">Cómo se usa</button>
+    <button role="tab" id="tab-teoria" aria-selected="false" data-view="teoria" type="button">Teoría y referencias</button>
+  </nav>
+
+  <div id="view-evaluar">
+    <div id="exampleBanner" class="banner" hidden>Ejemplo cargado: datos inventados de un puesto de ensamble para que veas cómo funciona. Pulsa <b>Nueva evaluación</b> para empezar con tu puesto.</div>
+    <div class="grid" style="margin-top:14px">
+      <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
+        <div class="meta">
+          <label for="m-puesto">Puesto evaluado<input type="text" id="m-puesto" placeholder="Ej.: Ensamble de arneses"></label>
+          <label for="m-area">Empresa / área<input type="text" id="m-area" placeholder="Ej.: Línea 2"></label>
+          <label for="m-eval">Evaluador(a)<input type="text" id="m-eval" placeholder="Tu nombre"></label>
+          <label for="m-fecha">Fecha<input type="date" id="m-fecha"></label>
+        </div>
+        <div id="sections" style="display:flex;flex-direction:column;gap:16px"></div>
+      </div>
+      <aside class="result">
+        <div class="card">
+          <h3>Perfil del puesto</h3>
+          <div class="prof" id="prof"></div>
+          <div class="global">
+            <div class="big num" id="gScore">–</div>
+            <div><div style="font-size:13px;color:var(--muted)" id="gLabel">Promedio de las secciones evaluadas</div><span id="gPill" class="pill"></span></div>
+          </div>
+          <div class="legend-bands">
+            <span><span class="pill p-good">8 – 10</span> Satisfactorio: mantener</span>
+            <span><span class="pill p-warn">5 – 7,9</span> Mejorable: planificar cambios</span>
+            <span><span class="pill p-bad">0 – 4,9</span> Deficiente: intervenir pronto</span>
+            <span style="font-size:12px">Escala de interpretación propuesta para clase; la ficha no trae una. Tu docente puede ajustarla.</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Qué mejorar primero</h3>
+          <ul class="recs" id="recs"></ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div id="view-como" class="theory" hidden>
+    <div class="card">
+      <h2 style="margin-bottom:12px">Procedimiento de observación</h2>
+      <ol class="steps">
+        <li><div><b>Conoce el ciclo antes de evaluar.</b> Observa varios ciclos completos (desde que el operador toma la pieza hasta que la entrega). Cronometra el ciclo y cuenta las operaciones: los necesitas en las secciones 7 (Monotonía) y 14 (Carga mental).</div></li>
+        <li><div><b>Lleva instrumentos.</b> Cinta métrica (pasillos, alturas, distancias de alcance), cronómetro, y si es posible sonómetro y luxómetro. La ficha usa umbrales concretos: 800 mm, 750 mm, 150 mm, dB(A), kg, newtons.</div></li>
+        <li><div><b>Entrevista al operador.</b> Hay factores que no se ven: formación (8B), autonomía para parar (3A), relaciones (12, 13), participación (20). Pregúntale con respeto y anota sus respuestas.</div></li>
+        <li><div><b>Marca la ficha.</b> En factores de puntaje elige una opción. En factores de penalización marca todas las situaciones que veas: se restan. En las tablas de doble entrada (por ejemplo esfuerzo × frecuencia) haz clic en la celda que corresponde.</div></li>
+        <li><div><b>Usa “No aplica” cuando corresponda.</b> Si el puesto no tiene controles de mando, señales, manipulación de cargas o trabajo en grupo, marca “No aplica” en esa sección. No entra en el promedio.</div></li>
+        <li><div><b>Lee el perfil, no solo el promedio.</b> Las barras rojas son las prioridades. El promedio sirve para comparar puestos, o el mismo puesto antes y después de una mejora.</div></li>
+        <li><div><b>Propón mejoras y vuelve a evaluar.</b> Cambia las opciones como si la mejora ya estuviera hecha y observa cuánto sube la nota. Así justificas tu propuesta con números.</div></li>
+      </ol>
+    </div>
+    <div class="card">
+      <h2 style="margin-bottom:10px">Fórmulas de las 20 secciones</h2>
+      <div class="tbl-wrap"><table class="t" id="formTable"><thead><tr><th>N.º</th><th>Sección</th><th>Fórmula</th><th>Factores</th></tr></thead><tbody></tbody></table></div>
+      <p style="color:var(--muted);font-size:14px;margin:10px 0 0">Cada sección se lee sobre 10. Algunas fórmulas pueden pasar de 10 por las bonificaciones (por ejemplo 2, 3, 8 y 20); la página limita el resultado a 10 (y a 0 por abajo) y lo indica junto a la fórmula.</p>
+    </div>
+  </div>
+
+  <div id="view-teoria" class="theory" hidden>
+    <div class="card">
+      <h2 style="margin-bottom:8px">¿De dónde viene una ficha como APACT?</h2>
+      <p>APACT pertenece a la familia de métodos de <b>perfil de puesto</b> que nacieron en Francia en los años 70 para estudiar el trabajo en cadena y de ciclo corto, como el método LEST y los perfiles de puesto de Renault. Todos dividen el puesto en factores (aquí 20), los puntúan en una escala fija de 0 a 10 y dibujan un perfil que muestra los puntos débiles. La NTP 451 del INSST compara estos métodos generales.</p>
+      <p>Cubre cuatro grandes áreas: <b>carga física</b> (secciones 1, 2, 4, 5 y 10), <b>entorno físico</b> (15 a 19), <b>carga mental e información</b> (6, 7 y 14) y <b>aspectos psicosociales y organizativos</b> (3, 8, 9, 11, 12, 13 y 20).</p>
+      <p>Es un método de <b>observación</b>: sirve para una primera revisión del puesto y para decidir qué analizar en detalle con métodos específicos (REBA o RULA para posturas, OCRA para movimientos repetitivos, ecuación NIOSH para levantamientos, sonometría, luxometría).</p>
+    </div>
+    <div class="card">
+      <h2 style="margin-bottom:8px">Ideas clave contrastadas en la bibliografía</h2>
+      <div class="tbl-wrap"><table class="t">
+        <thead><tr><th>Concepto</th><th>Qué dice la teoría</th><th>Secciones</th></tr></thead>
+        <tbody>
+          <tr><td>Altura de trabajo</td><td>Se toma como referencia la altura del codo. Precisión: 5–10 cm por encima. Trabajo ligero: 10–15 cm por debajo. Trabajo pesado: 15–40 cm por debajo (Grandjean y Kroemer).</td><td>2, 4</td></tr>
+          <tr><td>Zonas de alcance</td><td>Lo frecuente va en el área normal (codo flexionado); el área máxima es el brazo extendido. Fuera de ella el tronco se flexiona o gira (Niebel y Freivalds).</td><td>1, 2, 4</td></tr>
+          <tr><td>Trabajo estático</td><td>Mantener los brazos elevados o el tronco inclinado reduce el riego del músculo y fatiga mucho antes que el trabajo dinámico (Grandjean y Kroemer).</td><td>2, 5</td></tr>
+          <tr><td>Compatibilidad control-display</td><td>Los controles deben moverse como la gente espera (estereotipos) y los colores de señalización deben ser coherentes (Sanders y McCormick; IEC 60073).</td><td>4, 6</td></tr>
+          <tr><td>Levantamiento de cargas</td><td>La ecuación NIOSH reduce el peso recomendado según altura de agarre, distancia, frecuencia, desplazamiento y calidad del agarre (Waters et al.).</td><td>10</td></tr>
+          <tr><td>Contenido del trabajo</td><td>Variedad, identidad de la tarea y autonomía hacen el trabajo más motivador (modelo de características del puesto de Hackman y Oldham).</td><td>7, 8</td></tr>
+          <tr><td>Control y apoyo social</td><td>Alta exigencia con poco control genera tensión; el apoyo de compañeros la amortigua (modelo demanda-control-apoyo de Karasek y Johnson).</td><td>3, 9, 11, 12, 13</td></tr>
+          <tr><td>Ruido</td><td>A partir de 80 dB(A) se exigen medidas preventivas; 87 dB(A) es el valor límite de exposición diaria en la normativa europea (RD 286/2006).</td><td>15</td></tr>
+          <tr><td>Ambiente térmico e iluminación</td><td>Trabajo sedentario: 17–27 °C; trabajo ligero: 14–25 °C. Iluminación mínima de 100 a 1000 lux según la exigencia visual (RD 486/1997, anexos III y IV).</td><td>16, 19</td></tr>
+          <tr><td>Ergonomía participativa</td><td>Los trabajadores que participan en el diseño de su puesto aceptan mejor los cambios y aportan soluciones (Noro e Imada).</td><td>20</td></tr>
+        </tbody>
+      </table></div>
+      <p style="font-size:14px;color:var(--muted);margin:10px 0 0">Los valores normativos citados son de la legislación española, la misma base de las notas técnicas del INSST. Compáralos con la norma de tu país.</p>
+    </div>
+    <div class="card">
+      <h2 style="margin-bottom:8px">Bibliografía</h2>
+      <ul class="biblio">
+        <li>Mondelo, P. R., Gregori, E. y Barrau, P. <i>Ergonomía 1: Fundamentos</i>. Barcelona: Ediciones UPC / Mutua Universal.</li>
+        <li>Mondelo, P. R., Gregori, E., Blasco, J. y Barrau, P. <i>Ergonomía 3: Diseño de puestos de trabajo</i>. Barcelona: Ediciones UPC.</li>
+        <li>Grandjean, E. y Kroemer, K. H. E. (1997). <i>Fitting the Task to the Human</i> (5.ª ed.). Londres: Taylor &amp; Francis.</li>
+        <li>Niebel, B. y Freivalds, A. <i>Ingeniería industrial: métodos, estándares y diseño del trabajo</i>. México: McGraw-Hill.</li>
+        <li>Sanders, M. S. y McCormick, E. J. (1993). <i>Human Factors in Engineering and Design</i> (7.ª ed.). Nueva York: McGraw-Hill.</li>
+        <li>Panero, J. y Zelnik, M. <i>Las dimensiones humanas en los espacios interiores</i>. Barcelona: Gustavo Gili.</li>
+        <li>Waters, T. R., Putz-Anderson, V., Garg, A. y Fine, L. J. (1993). Revised NIOSH equation for the design and evaluation of manual lifting tasks. <i>Ergonomics</i>, 36(7), 749–776.</li>
+        <li>Hackman, J. R. y Oldham, G. R. (1980). <i>Work Redesign</i>. Reading, MA: Addison-Wesley.</li>
+        <li>Karasek, R. (1979). Job demands, job decision latitude, and mental strain. <i>Administrative Science Quarterly</i>, 24(2), 285–308.</li>
+        <li>Johnson, J. V. y Hall, E. M. (1988). Job strain, work place social support, and cardiovascular disease. <i>American Journal of Public Health</i>, 78(10), 1336–1342.</li>
+        <li>Noro, K. e Imada, A. (1991). <i>Participatory Ergonomics</i>. Londres: Taylor &amp; Francis.</li>
+        <li>INSST. <a href="https://www.insst.es/documentacion/colecciones-tecnicas/ntp-notas-tecnicas-de-prevencion/13-serie-ntp-numeros-436-a-470-ano-1998/ntp-451-evaluacion-de-las-condiciones-de-trabajo-metodos-generales" target="_blank" rel="noopener">NTP 451: Evaluación de las condiciones de trabajo: métodos generales</a>.</li>
+        <li>España. RD 486/1997 (lugares de trabajo), RD 487/1997 (manipulación de cargas), RD 1311/2005 (vibraciones) y RD 286/2006 (ruido).</li>
+      </ul>
+    </div>
+  </div>
+</div>
+<div id="toast" class="toast" hidden></div>
+
+<script>
+/* ---------- utilidades para construir opciones ---------- */
+const R=(id,t,p,g)=>({id,t,p,g});
+const NA=(t)=>({id:'na',t,p:null,na:true});
+const scale5=(arr)=>arr.map((t,i)=>R('v'+(10-2*i),t,10-2*i));
+
+/* ---------- las 20 secciones del formato APACT ---------- */
+const SECTIONS=[
+/* 1 */{id:'s1',n:1,title:'Disposición del espacio',formula:'(A + B + C + D) / 2',
+  intro:'¿Puede el operador llegar, moverse y trabajar en el puesto sin estorbos?',
+  calc:v=>(v.A+v.B+v.C+v.D)/2,show:v=>`(${f(v.A)} + ${f(v.B)} + ${f(v.C)} + ${f(v.D)}) / 2`,
+  factors:[
+   {k:'A',name:'Accesibilidad',type:'radio',hint:'Elige una',options:[
+     R('a10','Acceso directo y fácil al pasillo > 800 mm + acceso auxiliar',10),R('a8','Acceso fácil y directo solo, pasillo > 800 mm',8),
+     R('a6','Acceso difícil pero directo, pasillo < 800 mm',6),R('a4','Acceso difícil e indirecto, pasillo < 800 mm',4),R('a2','Puesto aislado y/o acceso < 500 mm',2)],
+    why:'<p>Dos accesos permiten abastecer material y evacuar sin interrumpir al operador. 800 mm es el ancho que deja circular de frente con holgura; coincide con el mínimo de pasillos del RD 486/1997.</p><p class="ref">Panero y Zelnik (holguras de circulación); RD 486/1997, Anexo I.</p>',
+    rec:'Despejar o ensanchar el pasillo de acceso a más de 800 mm y habilitar un acceso auxiliar para abastecimiento.'},
+   {k:'B',name:'Higiene y confort visual',type:'check',hint:'Marca todo lo que observes (resta)',options:[
+     R('b1','Puesto sucio: aceites, virutas, aserrín, etc.',-1),R('b2','Poco estético, pinturas poco variadas, puesto poco ordenado',-1),
+     R('b3','Poco espacio, insuficiente, incomodidad para el movimiento',-1),R('b4','Abarrotado: espacio ocupado por cajas, herramientas, piezas',-1),R('b5','Muy concurrida',-2)],
+    why:'<p>El desorden obliga a buscar, esquivar y estirarse: movimientos que no agregan valor y aumentan el riesgo de tropiezos. El color y la limpieza también influyen en el bienestar.</p><p class="ref">Grandjean y Kroemer (color y ambiente); Mondelo et al., Ergonomía 1.</p>',
+    rec:'Aplicar orden y limpieza (clasificar, ordenar, limpiar) y retirar del puesto lo que no se usa en el ciclo.'},
+   {k:'C',name:'Distribución del trabajo',type:'radio',hint:'Mesa, conductos, protecciones, herramientas',options:[
+     R('c10','Bien distribuido',10),R('c8','Existente pero mediocre, uso raro',8,'Existente pero mediocre'),R('c6','Existente pero mediocre, uso medio o frecuente',6),
+     R('c4','“Improvisado”, uso raro',4,'Improvisado'),R('c2','“Improvisado”, uso medio o frecuente',2),R('c0','Inexistente',0)],
+    why:'<p>Los principios de economía de movimientos piden un lugar fijo para cada herramienta y material, cerca del punto de uso y en el orden de la secuencia.</p><p class="ref">Niebel y Freivalds (principios de Barnes).</p>',
+    rec:'Dar lugar fijo a herramientas y piezas, en orden de uso y dentro del área normal de alcance.'},
+   {k:'D',name:'Uso del espacio',type:'check',hint:'Marca todo lo que observes (resta)',options:[
+     R('d1','Manipulación complicada, mal manejo de piezas y elementos',-1),R('d2','Stocks inadecuados que obligan a reposiciones frecuentes (< 10 min)',-1),
+     R('d3','Manipulación a niveles muy diferentes (altos y bajos) y/o flexiones del tronco significativas',-1),R('d4','Movimientos significativos del cuerpo: giros de 45° a 90° o media vuelta',-1)],
+    why:'<p>Girar el tronco o agacharse para tomar piezas aumenta la carga lumbar, sobre todo si se repite en cada ciclo. Lo frecuente debe quedar al frente, entre cadera y hombro.</p><p class="ref">Mondelo et al., Ergonomía 3; Niebel y Freivalds.</p>',
+    rec:'Colocar contenedores al frente, entre cadera y hombro, y acercar los stocks para evitar giros y reposiciones.'}]},
+/* 2 */{id:'s2',n:2,title:'Posturas de trabajo',formula:'(A + B + D) / 2 + C + E',
+  intro:'Postura habitual, peor postura, cambios de nivel y flexiones del tronco.',
+  calc:v=>(v.A+v.B+v.D)/2+v.C+v.E,show:v=>`(${f(v.A)} + ${f(v.B)} + ${f(v.D)}) / 2 + ${f(v.C)} + ${f(v.E)}`,
+  factors:[
+   {k:'C',name:'Distribución de confort postural',type:'radio',hint:'Elige una',options:[
+     R('pc2','Trabaja sentado o de pie, bien diseñado y ajustable',2),R('pc1','Trabaja sentado o de pie',1),
+     R('pc0','Trabajo solo sentado: mesa a 750 mm, asiento de 400 a 500 mm',0),R('pcm1','Un asiento de descanso, pero trabajo de pie permanente o casi permanente',-1),R('pcm2','Sin asiento, trabaja solamente de pie',-2)],
+    why:'<p>Ninguna postura fija es buena todo el turno: lo mejor es poder alternar. Un asiento de 400 a 500 mm cubre la altura poplítea (detrás de la rodilla) de la mayoría de adultos.</p><p class="ref">Grandjean y Kroemer (trabajo sentado y de pie); Panero y Zelnik.</p>',
+    rec:'Permitir alternar sentado y de pie (taburete regulable, reposapiés).'},
+   {k:'A',name:'Postura principal',type:'radio',hint:'Altura de la mesa de trabajo (hombre · mujer)',options:[
+     R('h1800','Más de 1700 mm',2),R('h1700','H 1700 · M 1600 mm',4),R('h1500','H 1500 · M 1400 mm',6),R('h1300','H 1300 · M 1200 mm',8),
+     R('h1000','H 1000 · M 920 mm',10),R('h800','H 800 · M 740 mm',8),R('h600','H 600 · M 560 mm',4),R('h400','H 400 · M 360 mm',2)],
+    why:'<p>La referencia es el codo: cerca de 1000 mm (hombres) y 920 mm (mujeres) de pie, por eso esa fila vale 10. Muy alto eleva los hombros; muy bajo obliga a encorvarse.</p><p class="ref">Grandjean y Kroemer (altura de trabajo).</p>',
+    rec:'Llevar el plano de trabajo cerca de la altura del codo (plataforma, mesa regulable o soporte para la pieza).'},
+   {k:'B',name:'Postura en el peor de los casos',type:'radio',hint:'La que ocupa más del 10 % del tiempo (resta)',options:[
+     R('bs','Igual a la principal o sin postura peor relevante',0),R('h1700','H 1700 · M 1600 mm',-1.5),R('h1500','H 1500 · M 1400 mm',-1),R('h1300','H 1300 · M 1200 mm',-0.5),
+     R('h1000','H 1000 · M 920 mm',0),R('h800','H 800 · M 740 mm',-0.5),R('h600','H 600 · M 560 mm',-1),R('h400','H 400 · M 360 mm',-2)],
+    why:'<p>Una postura extrema mantenida más del 10 % del tiempo también fatiga, aunque la habitual sea buena. Más de 1700 mm no tiene puntaje en la ficha (×): hay que eliminarla.</p><p class="ref">Mondelo et al., Ergonomía 3.</p>',
+    rec:'Rediseñar o rotar la tarea que obliga a la peor postura.'},
+   {k:'D',name:'Cambios de nivel',type:'radio',hint:'Elige una',options:[
+     R('n2','Escalera plegable ≥ 1000 mm, escaleras: frecuente',2,'Escalera plegable o escaleras'),R('n4','Escalera plegable ≥ 1000 mm, escaleras: raro',4),
+     R('n3','Plataforma con escalones: frecuente',3,'Plataforma con escalones'),R('n5','Plataforma con escalones: raro',5),
+     R('n6','Plataforma < 150 mm: frecuente',6,'Plataforma baja'),R('n8','Plataforma < 150 mm: raro',8),R('n10','Plano sin elevación',10)],
+    why:'<p>Subir y bajar en cada ciclo suma gasto energético y riesgo de caída. Una plataforma fija y baja es más segura que una escalera de mano.</p><p class="ref">Grandjean y Kroemer; RD 486/1997, Anexo I.</p>',
+    rec:'Eliminar los cambios de nivel: subir la pieza o instalar una plataforma fija baja.'},
+   {k:'E',name:'Flexión y torsión del tronco',type:'radio',hint:'Elige la situación más desfavorable',options:[
+     R('e0','Sin flexión ni torsión del tronco',0),R('e1','Ligera, hacia adelante o lados, tomando elementos hasta 750 mm: raro',-1,'Ligeramente'),R('e2','Ligera, hasta 750 mm: frecuente',-2),
+     R('e3','Significativa, tomando elementos a más de 750 mm: raro',-2,'Significativamente'),R('e4','Significativa, más de 750 mm: frecuente',-3)],
+    why:'<p>750 mm es aproximadamente el alcance del brazo extendido. Más allá hay que inclinar o girar el tronco, y la carga sobre los discos lumbares crece con la distancia y la torsión.</p><p class="ref">Grandjean y Kroemer; Niebel y Freivalds (área máxima).</p>',
+    rec:'Acercar los elementos al área normal de alcance para no inclinar ni girar el tronco.'}]},
+/* 3 */{id:'s3',n:3,title:'Autonomía del operador',formula:'A + B + C',
+  intro:'¿Cuánto control tiene el operador sobre su ritmo? ¿Puede parar, adelantarse o descansar?',
+  calc:v=>v.A+v.B+v.C,show:v=>`${f(v.A)} + ${f(v.B)} + ${f(v.C)}`,
+  factors:[
+   {k:'A',name:'Autonomía para parar / detener',type:'radio',hint:'Elige una',options:[
+     R('t10','Puesto independiente: 30 minutos y más',10),R('t8','Inventario intermediario que permite parar 20 min',8,'Inventario intermediario'),
+     R('t6','Inventario intermediario: 10 min',6),R('t4','Inventario intermediario: 5 min',4),R('t2','Inventario intermediario: 1 min',2),R('t0','Sin autonomía',0)],
+    why:'<p>Un inventario intermedio (piezas acumuladas entre puestos) desacopla al operador del ritmo de la cadena. Según Karasek, mucha exigencia con poco control genera tensión.</p><p class="ref">Karasek (1979); INSST NTP 451.</p>',
+    rec:'Crear o ampliar un inventario intermedio para poder detenerse sin parar la línea.'},
+   {k:'B',name:'Posible adelantamiento',type:'radio',hint:'Ganancia de tiempo sin interrumpir otros puestos',options:[
+     R('g0','20 % o más',0),R('g1','Del 16 % al 20 %',-1),R('g2','Del 11 % al 15 %',-2),R('g3','Del 5 % al 10 %',-3)],
+    why:'<p>Poder adelantarse al ritmo real da margen para micropausas y para recuperarse de un incidente.</p><p class="ref">Mondelo et al., Ergonomía 3.</p>',
+    rec:'Dar margen de adelantamiento (equilibrar la línea) para permitir micropausas.'},
+   {k:'C',name:'Disposiciones para facilitar la autonomía',type:'check',bonus:true,hint:'Bonificación',options:[
+     R('x1','Además de A y B, puede ser reemplazado por un operario polivalente y tomar un descanso de 15 min a voluntad',1)],
+    why:'<p>Las pausas cortas y frecuentes recuperan mejor que pocas pausas largas. La polivalencia permite tomarlas sin detener la producción.</p><p class="ref">Grandjean y Kroemer (pausas).</p>',
+    rec:'Formar operarios polivalentes que permitan relevos y descansos de 15 min a voluntad.'}]},
+/* 4 */{id:'s4',n:4,title:'Controles de mando',formula:'A + B + C + D',optional:true,
+  intro:'Botones, palancas, volantes y manivelas: altura, ubicación, diseño y frecuencia de uso.',
+  why:'<p>Un control bien ubicado está entre la cintura y el hombro y al frente del operador. Los controles que exigen fuerza (volantes, palancas) van algo más bajos, cerca de 800 mm; los de precisión (botones) cerca de la altura del codo, 1000 mm.</p><p>Los <b>estereotipos</b> son lo que la gente espera: girar a la derecha o subir aumenta; rojo significa parar o anormal. Si el control los contradice, aumentan los errores. Código de colores de la ficha: <b>rojo</b> anormal, <b>amarillo</b> advertencia, <b>verde</b> listo para funcionar, <b>blanco</b> funciona normal (coherente con IEC 60073).</p><p>Alejamiento según el esquema de la ficha: zona favorable cerca del cuerpo (hasta unos 300 mm), zona media (hasta unos 500 mm), fuera de campo (hasta 750 mm o más) y detrás del operador.</p><p class="ref">Sanders y McCormick (diseño de controles); Grandjean y Kroemer; IEC 60073.</p>',
+  calc:v=>{const a=[v.A1,v.A2].filter(x=>x!==undefined);return a.reduce((s,x)=>s+x,0)/a.length+v.B+v.C+v.D},
+  show:v=>{const a=[v.A1,v.A2].filter(x=>x!==undefined);const A=a.length===2?`(${f(v.A1)} + ${f(v.A2)}) / 2`:f(a[0]);return `${A} + ${f(v.B)} + ${f(v.C)} + ${f(v.D)}`},
+  needOne:['A1','A2'],
+  factors:[
+   {k:'A1',name:'Altura: volantes, manivelas, palancas',type:'radio',hint:'Esfuerzos medios a importantes',options:[
+     NA('No hay controles de este tipo'),R('k1700','1700 mm',2),R('k1500','1500 mm',4),R('k1300','1300 mm',6),R('k1000','1000 mm',8),R('k800','800 mm',10),R('k600','600 mm',4),R('k400','400 mm',2)],
+    rec:'Reubicar volantes y palancas de esfuerzo cerca de 800 mm de altura.'},
+   {k:'A2',name:'Altura: botones, palancas sensibles',type:'radio',hint:'Botones, palancas de perforadoras, mandos sensibles',options:[
+     NA('No hay controles de este tipo'),R('l1700','1700 mm',4),R('l1500','1500 mm',6),R('l1300','1300 mm',8),R('l1000','1000 mm',10),R('l800','800 mm',8),R('l600','600 mm',6),R('l400','400 mm',4)],
+    rec:'Reubicar botones y mandos sensibles cerca de la altura del codo (≈ 1000 mm).'},
+   {k:'B',name:'Alejamiento frontal y lateral',type:'radio',hint:'Elige una',options:[
+     R('z0','Zona favorable',0),R('z1','Zona media',-1),R('z2','Fuera de campo',-2),R('z3','Detrás del operador',-3)],
+    rec:'Acercar los controles a la zona favorable, al frente del operador.'},
+   {k:'C',name:'Estereotipos y diseño',type:'check',hint:'Marca si ocurre (resta)',options:[
+     R('st','Estereotipos (normas) no respetados o diseño inadecuado de los controles de mando',-1)],
+    rec:'Rediseñar controles para respetar estereotipos (sentido de giro, colores normalizados).'},
+   {k:'D',name:'Frecuencia de uso',type:'radio',hint:'Elige una',options:[R('fr','Raro',0),R('fm','Medio',-1),R('ff','Frecuente',-1.5)],
+    rec:'Si el uso es frecuente, priorizar la mejor ubicación y diseño para esos controles.'}]},
+/* 5 */{id:'s5',n:5,title:'Esfuerzos en el puesto',formula:'(A + B) / 2',
+  intro:'Cuánta fuerza se hace, con qué frecuencia y en qué postura.',
+  why:'<p>El daño depende de la fuerza, de cuántas veces se repite y de la postura en que se hace. 10 N equivalen aproximadamente al peso de 1 kg: 200 N son unos 20 kg de fuerza.</p><p>Hacer fuerza con las manos por encima del corazón o con el tronco inclinado es <b>trabajo estático</b>: el músculo se contrae sin moverse, recibe menos sangre y se fatiga mucho antes. Por eso la postura durante el esfuerzo tiene su propia nota.</p><p class="ref">Grandjean y Kroemer (trabajo estático y dinámico); Mondelo et al., Ergonomía 1.</p>',
+  calc:v=>(v.A+v.B)/2,show:v=>`(${f(v.A)} + ${f(v.B)}) / 2`,
+  factors:[
+   {k:'A',name:'Naturaleza y frecuencia del esfuerzo',type:'matrix',wide:true,hint:'Haz clic en la celda: fuerza (fila) × frecuencia (columna)',
+    corner:'Esfuerzo \\ frecuencia',
+    rows:['Muy importante (≥ 200 N)','Importante (100 a 200 N)','Media (50 a 100 N)','Ligera (20 a 50 N)','Débil (0 a 20 N)'],
+    cols:['Raro (< 10 f/h)','Frecuente (50 a 100 f/h)','Muy frecuente (> 100 f/h)'],
+    vals:[[2,0,0],[4,2,0],[6,4,2],[8,6,4],[10,8,6]],
+    note:'f/h = esfuerzos por hora. La ficha no define 10 a 50 f/h; como criterio de clase, tómalo como “frecuente”.',
+    rec:'Reducir la fuerza necesaria (ayudas mecánicas, herramientas mejores) o su frecuencia.'},
+   {k:'B',name:'Postura durante el esfuerzo',type:'radio',wide:true,hint:'Elige una',options:[
+     R('p10','Manos debajo del corazón y/o tronco vertical: sentado',10,'Manos debajo del corazón / tronco vertical'),R('p8','Manos debajo del corazón y/o tronco vertical: de pie',8),
+     R('p6','Manos sobre el corazón y/o tronco inclinado 15–30° y/o torsión 15–45°: sentado',6,'Manos sobre el corazón / tronco 15–30°'),R('p4','Manos sobre el corazón y/o tronco inclinado 15–30° y/o torsión 15–45°: de pie',4),
+     R('p2','Manos sobre la cabeza y/o tronco inclinado o retorcido 45–90° y/o inclinado hacia atrás: sentado',2,'Manos sobre la cabeza / tronco 45–90°'),R('p1','Manos sobre la cabeza y/o tronco 45–90° o hacia atrás: de pie',1),
+     R('p0','Trabajo arrodillado o agachado',0)],
+    rec:'Hacer los esfuerzos con las manos por debajo del corazón y el tronco recto.'}]},
+/* 6 */{id:'s6',n:6,title:'Señales e información',formula:'10 + calificaciones',optional:true,
+  intro:'Pantallas, indicadores, luces y alarmas: dónde están, cómo se agrupan y si se entienden.',
+  why:'<p>La línea de visión natural está algo por debajo de la horizontal. Según el esquema de la ficha, la zona óptima de lectura queda ligeramente por debajo de la línea de los ojos (unos 30° hacia abajo) y la zona máxima llega a unos 80° en vertical y unos 35° a cada lado. Fuera de ese campo el operador tiene que mover la cabeza o el cuerpo.</p><p>Las señales que se usan juntas deben estar agrupadas, y cada señal debe estar cerca del control que le corresponde (compatibilidad espacial).</p><p class="ref">Sanders y McCormick (diseño de displays); Grandjean y Kroemer (campo visual).</p>',
+  calc:v=>10+v.A+v.B+v.C+v.D+v.E+v.F,show:v=>`10 + (${f(v.A)}) + (${f(v.B)}) + (${f(v.C)}) + (${f(v.D)}) + (${f(v.E)}) + (${f(v.F)})`,
+  factors:[
+   {k:'A',name:'Ubicación de las señales visuales',type:'radio',hint:'Elige una',options:[R('o0','Campo visual óptimo',0),R('o1','Campo visual máximo',-1),R('o2','Fuera de campo',-2)],rec:'Ubicar las señales dentro del campo visual óptimo, algo por debajo de la línea de los ojos.'},
+   {k:'B',name:'Agrupación de señales visuales',type:'radio',hint:'Elige una',options:[R('o0','Bien agrupado',0),R('o1','Disperso',-1),R('o2','Muy disperso',-2)],rec:'Agrupar las señales que se leen juntas.'},
+   {k:'C',name:'Correspondencia de signos y controles',type:'radio',hint:'Elige una',options:[R('o0','Bueno',0),R('o1','Promedio',-1),R('o2','Malo',-2)],rec:'Colocar cada indicador junto al control que le corresponde.'},
+   {k:'D',name:'Dispositivos de señalización visual y sonora',type:'radio',hint:'Elige una',options:[R('o0','Claro y adaptado',0),R('o1','Claro y mal adaptado',-1),R('o2','Desenfoque y mal adaptación',-2)],rec:'Rediseñar los dispositivos para que sean claros y adecuados a la tarea.'},
+   {k:'E',name:'Toma sonora y/o visual de la información',type:'radio',hint:'Elige una',options:[R('o0','Muy bueno',0),R('o1','Promedio',-1),R('o2','Malo',-2)],rec:'Mejorar la percepción: tamaño, contraste o volumen de las señales.'},
+   {k:'F',name:'Respeto por los colores',type:'radio',hint:'Elige una',options:[R('o0','Bueno',0),R('o1','Malo',-1)],rec:'Respetar el código de colores normalizado (rojo, amarillo, verde, blanco).'}]},
+/* 7 */{id:'s7',n:7,title:'Monotonía',formula:'A + B + C',
+  intro:'Duración del ciclo, cuántas veces se repite la misma operación y si hay rotación entre puestos.',
+  why:'<p>Un ciclo muy corto con operaciones idénticas produce monotonía, fatiga localizada y aburrimiento. La <b>variedad de tareas</b> es una de las cinco características que hacen motivador un puesto (Hackman y Oldham).</p><p>La <b>rotación</b> ayuda si es razonable: rotar entre 2 a 7 puestos cada semana suma puntos, pero rotar cada día entre muchos puestos resta, porque el operador no llega a dominar ninguno.</p><p class="ref">Hackman y Oldham (1980); INSST NTP 451 (LEST: repetitividad del ciclo).</p>',
+  calc:v=>v.A+v.B+v.C,show:v=>`${f(v.A)} + ${f(v.B)} + ${f(v.C)}`,
+  factors:[
+   {k:'A',name:'Tiempo de ciclo',type:'radio',hint:'Cronométralo',options:[R('c10','> 10 min',10),R('c8','6 a 10 min',8),R('c6','3 a 6 min',6),R('c4','1 a 3 min',4),R('c2','< 1 min',2)],rec:'Ampliar el ciclo agrupando tareas (ampliación del puesto).'},
+   {k:'B',name:'Operaciones idénticas en el ciclo',type:'radio',hint:'Elige una',options:[R('k1','1',0),R('k2','2',-1),R('k3','3',-1.5),R('k4','4',-2),R('k5','5 y más',-3)],rec:'Reducir las repeticiones idénticas dentro del ciclo combinando operaciones distintas.'},
+   {k:'C',name:'Rotación entre puestos',type:'matrix',wide:true,hint:'N = número de puestos ocupados; T = tiempo promedio en cada uno',
+    corner:'N \\ T',rows:['2 a 4 puestos','5 a 7 puestos','8 o más puestos'],cols:['1 mes','1 semana','1 día'],vals:[[1,1,-2],[0,2,-2],[-1,1,-4]],
+    naLabel:'Sin rotación: ocupa un solo puesto (cuenta 0, criterio de clase)',
+    rec:'Organizar una rotación semanal entre 2 y 7 puestos con tareas diferentes.'}]},
+/* 8 */{id:'s8',n:8,title:'Interés del puesto',formula:'(A + B + C + D) / 2',
+  intro:'Responsabilidad, formación necesaria, autonomía técnica y si el operador ve el resultado de su trabajo.',
+  why:'<p>Un puesto es más motivador cuando el operador resuelve problemas, necesita aprender, controla su propio trabajo y ve un producto completo. Hackman y Oldham lo llaman <b>autonomía</b>, <b>variedad de habilidades</b> e <b>identidad de la tarea</b>; Herzberg lo llamó enriquecimiento del puesto.</p><p class="ref">Hackman y Oldham (1980); Mondelo et al., Ergonomía 1.</p>',
+  calc:v=>(v.A+v.B+v.C+v.D)/2,show:v=>`(${f(v.A)} + ${f(v.B)} + ${f(v.C)} + ${f(v.D)}) / 2`,
+  factors:[
+   {k:'A',name:'Responsabilidad del operador',type:'radio',hint:'Elige una',options:[
+     R('r10','Soluciona los incidentes él mismo o con servicios externos (mantenimiento)',10),R('r8','Soluciona incidentes él mismo o con servicios externos, pero solo algunos',8),
+     R('r6','Sin tratamiento directo, pero detecta el problema y elige a quién recurrir',6),R('r4','Detecta problemas y llama sistemáticamente a la jerarquía',4),R('r2','Sin iniciativa',2)],
+    rec:'Capacitar al operador para resolver incidentes simples por sí mismo.'},
+   {k:'B',name:'Duración de la formación',type:'radio',hint:'Elige una',options:[
+     R('f10','2 meses y más',10),R('f8','1 mes',8),R('f6','2 semanas',6),R('f4','1 semana',4),R('f2','Adaptación sencilla: de unas horas a dos días',2)],
+    rec:'Enriquecer el puesto con tareas que requieran más formación (control de calidad, ajustes).'},
+   {k:'C',name:'Interés del trabajo',type:'check',hint:'Marca todo lo que falte (resta)',options:[
+     R('c1','Sin autonomía de mantenimiento',-1),R('c2','Sin autonomía de ajuste',-1),R('c3','Sin autonomía de control',-1),R('c4','Sin autonomía de organización',-1)],
+    rec:'Dar al operador tareas de ajuste, control de calidad o mantenimiento básico.'},
+   {k:'D',name:'El operador realiza…',type:'radio',hint:'Elige una',options:[
+     R('d2','Un producto terminado sin más modificaciones',2),R('d1','Un subconjunto de productos',1),R('d0','Solo una parte, pero de un solo producto',0),R('dm1','Operaciones en diferentes subconjuntos de productos',-1)],
+    rec:'Agrupar operaciones para que el operador complete un subconjunto o producto reconocible.'}]},
+/* 9 */{id:'s9',n:9,title:'Organización del puesto',formula:'A + B',
+  intro:'Espacio propio o compartido, relaciones con otros puestos y cómo llegan y salen las piezas.',
+  why:'<p>Tener un espacio propio identificable y relaciones libres con otros puestos da sensación de control. Un abastecimiento irregular (faltan piezas o se acumulan) interrumpe el ritmo o satura al operador.</p><p class="ref">Karasek (control); Mondelo et al., Ergonomía 3.</p>',
+  calc:v=>v.A+v.B,show:v=>`${f(v.A)} + ${f(v.B)}`,
+  factors:[
+   {k:'A',name:'Espacio de trabajo y relaciones',type:'matrix',wide:true,hint:'Espacio total (fila) × relación con otros puestos (columna)',
+    corner:'Espacio \\ relaciones',rows:['Un área de acción personal','Área personal, pero con interacciones con otros operadores','Área de acción común sin identificación adecuada'],
+    cols:['Puesto independiente, relaciones fáciles y libres','Puesto dependiente, relaciones obligatorias'],vals:[[10,8],[6,4],[2,0]],
+    rec:'Delimitar un área de trabajo propia y reducir las dependencias obligatorias con otros puestos.'},
+   {k:'B',name:'Suministro, almacenamiento y evacuación',type:'check',hint:'Marca lo que ocurra (resta)',options:[
+     R('b1','Dificultan al operador en su trabajo',-1),R('b2','Interrumpen el puesto por falta o exceso (paro o saturación)',-1),
+     R('b3','No son regulares (embalajes o cantidades distintas) o tienen difícil acceso o agarre',-1)],
+    rec:'Regularizar el abastecimiento: cantidades y embalajes estándar, con acceso fácil.'}]},
+/* 10 */{id:'s10',n:10,title:'Manipulación',formula:'A + B + C + D',optional:true,
+  intro:'Toma y suelta de cargas: altura, peso, frecuencia, agarre y desplazamiento. Evalúa la manipulación más exigente.',
+  why:'<p>La ficha sigue la misma lógica que la <b>ecuación NIOSH</b>: el peso aceptable baja cuando la carga se toma muy alta o muy baja, lejos del cuerpo, con mucha frecuencia, con mal agarre o con desplazamiento. La altura ideal está cerca de 750–800 mm, por eso esa fila vale 10.</p><p>Como referencia, la guía técnica del INSST (RD 487/1997) usa 25 kg como peso máximo en condiciones ideales y 15 kg para proteger a la mayoría de la población. Por eso la tabla deja en blanco las combinaciones de mucho peso con alta frecuencia: no son admisibles.</p><p class="ref">Waters et al. (1993), ecuación NIOSH revisada; INSST, Guía técnica de manipulación manual de cargas.</p>',
+  calc:v=>v.A+v.B+v.C+v.D,show:v=>`${f(v.A)} + ${f(v.B)} + ${f(v.C)} + ${f(v.D)}`,
+  factors:[
+   {k:'A',name:'Tomar y soltar cargas',type:'matrix',wide:true,hint:'Altura desde el suelo (fila) × posición de los brazos (columna)',
+    corner:'Nivel (mm) \\ brazos',rows:['1700','1500','1300','1000','800','600','300'],cols:['Brazos pegados al cuerpo','Brazos semiextendidos o extendidos'],
+    vals:[[2,0],[4,2],[6,4],[8,6],[10,8],[6,4],[2,0]],rec:'Tomar las cargas entre 750 y 1000 mm de altura y pegadas al cuerpo.'},
+   {k:'B',name:'Peso y frecuencia',type:'matrix',wide:true,hint:'Peso (fila) × levantamientos por hora (columna). “×” = no admisible',
+    corner:'Peso \\ frecuencia',rows:['0 a 5 kg','5 a 10 kg','10 a 15 kg','15 a 20 kg','Más de 20 kg'],cols:['< 10 /h','10 a 50 /h','50 a 100 /h','> 100 /h'],
+    vals:[[0,0,-1,-2],[0,-1,-2,-3],[-1,-1,-2,-4],[-1,-2,-3,null],[-2,-2,null,null]],rec:'Reducir el peso unitario o la frecuencia, o usar ayudas mecánicas.'},
+   {k:'C',name:'Agarre de cargas',type:'radio',hint:'Manijas, formas, etc.',options:[R('g0','Muy bien',0),R('g1','Existente pero promedio',-1),R('g2','Sin agarre',-2)],rec:'Usar cajas con asas o agarres adecuados.'},
+   {k:'D',name:'Desplazamiento con cargas',type:'radio',hint:'Elige una',options:[R('d0','< 1 m',0),R('d1','1 a 3 m',-1),R('d2','> 3 m',-2)],rec:'Acortar el recorrido con carga (carros, transportadores).'}]},
+/* 11 */{id:'s11',n:11,title:'Autonomía de grupo',formula:'Nota',optional:true,
+  intro:'Si el operador forma parte de un grupo que produce un subconjunto o producto: cuánto tiempo puede funcionar el grupo sin molestar a otros grupos.',
+  why:'<p>Los <b>grupos semiautónomos</b> (enfoque sociotécnico) organizan su propio trabajo dentro de un margen de tiempo. Cuanto mayor es ese margen, más control tiene el grupo sobre su ritmo.</p><p class="ref">Mondelo et al., Ergonomía 1; Karasek (control).</p>',
+  calc:v=>v.N,show:v=>'Nota',
+  factors:[{k:'N',name:'Autonomía sin molestar a otros grupos',type:'radio',hint:'Elige una',options:[R('m10','≥ 60 min',10),R('m8','30 a 60 min',8),R('m6','15 a 30 min',6),R('m4','5 a 15 min',4),R('m2','≤ 5 min',2)],
+   rec:'Dar al grupo un inventario o margen de tiempo propio para organizarse.'}]},
+/* 12 */{id:'s12',n:12,title:'Relaciones dependientes del trabajo',formula:'Nota',
+  intro:'Tipo de relaciones entre personas para gestionar los problemas del trabajo.',
+  why:'<p>El <b>apoyo social</b> de compañeros y jefes amortigua la tensión de un trabajo exigente (modelo demanda-control-apoyo). Un puesto aislado no tiene ese amortiguador.</p><p class="ref">Johnson y Hall (1988); Karasek (1979).</p>',
+  calc:v=>v.N,show:v=>'Nota',
+  factors:[{k:'N',name:'Relaciones para gestionar problemas',type:'radio',hint:'Elige una',options:[
+    R('r10','Trabajo en grupo, iniciativas y responsabilidades, relaciones directas con servicios externos',10),R('r8','Iniciativas y responsabilidades solo para la vida en grupo',8),
+    R('r6','No hay grupo, sino relaciones entre operadores',6),R('r4','Relaciones entre puestos, pero solo para la producción; puestos interdependientes',4),R('r2','Puesto totalmente independiente y aislado',2)],
+   rec:'Crear espacios de trabajo en equipo para resolver problemas (reuniones breves, contacto con mantenimiento y calidad).'}]},
+/* 13 */{id:'s13',n:13,title:'Relaciones independientes del trabajo',formula:'Nota',
+  intro:'Relaciones entre personas que no son solo por el trabajo: conversar, compartir pausas.',
+  why:'<p>Poder hablar con los compañeros durante la jornada reduce el aislamiento y mejora el clima laboral. El ruido, la distancia entre puestos o el ritmo pueden impedirlo.</p><p class="ref">Johnson y Hall (1988); Mondelo et al., Ergonomía 1.</p>',
+  calc:v=>v.N,show:v=>'Nota',
+  factors:[{k:'N',name:'Relaciones no solo para el trabajo',type:'radio',hint:'Elige una',options:[R('i10','Previstas y organizadas',10),R('i8','Posibles por iniciativa de los operarios',8),R('i6','Posibles',6),R('i4','Difíciles',4),R('i2','Imposibles',2)],
+   rec:'Facilitar el contacto: pausas compartidas, zona de descanso común, puestos menos aislados.'}]},
+/* 14 */{id:'s14',n:14,title:'Carga mental',formula:'(A + B) / 2 + C',
+  intro:'Densidad de operaciones mentales (cuántas decisiones simples por minuto) y nivel de atención (precisión y tiempo de atención).',
+  why:'<p>La carga mental depende de cuánta información hay que procesar y en cuánto tiempo. Muy pocas operaciones aburren; demasiadas saturan. Por eso la tabla A tiene su máximo en 4 a 5 operaciones por minuto con ciclos largos.</p><p>Un trabajo muy preciso con atención continua más del 50 % del tiempo deja poca reserva y produce fatiga mental. Si además la información no lleva a gestos habituales, se resta 2.</p><p class="ref">Mondelo et al., Ergonomía 1 (carga mental); INSST, NTP 534 (factores de carga mental).</p>',
+  calc:v=>(v.A+v.B)/2+v.C,show:v=>`(${f(v.A)} + ${f(v.B)}) / 2 + ${f(v.C)}`,
+  factors:[
+   {k:'A',name:'Operaciones mentales',type:'matrix',wide:true,hint:'Operaciones simples por minuto (fila) × tiempo de ciclo en min (columna)',
+    corner:'Op./min \\ ciclo',rows:['0,1','0,1 a 1','1 a 3','4 a 5','5 a 7','8 a 10','≥ 10'],cols:['> 10','6 a 10','3 a 6','1 a 3','< 1'],
+    vals:[[4,4,4,5,6],[5,5,5,6,7],[7,7,8,7,6],[10,9,7,5,4],[8,7,5,4,3],[5,4,3,2,2],[3,2,2,1,0]],rec:'Ajustar la densidad de decisiones: ni saturar ni vaciar de contenido la tarea.'},
+   {k:'B',name:'Nivel de atención',type:'matrix',wide:true,hint:'Precisión del trabajo (fila) × tiempo de atención en % (columna)',
+    corner:'Precisión \\ atención',rows:['Grosero','Medio','Fino','Muy fino','Muy especial'],cols:['< 10 %','10 a 20 %','20 a 30 %','30 a 40 %','40 a 50 %','≥ 50 %'],
+    vals:[[10,8,6,4,2,0],[8,7,5,3,1,0],[6,5,4,2,0,0],[4,3,2,0,0,0],[2,1,0,0,0,0]],rec:'Reducir el tiempo de atención continua con pausas, rotación o ayudas (plantillas, topes, sensores).'},
+   {k:'C',name:'Gestos habituales',type:'check',hint:'Marca si ocurre (resta)',options:[R('c','La información no conduce a gestos habituales más del 50 % del tiempo',-2)],
+    rec:'Estandarizar la respuesta a cada señal para que se vuelva un gesto habitual.'}]},
+/* 15 */{id:'s15',n:15,title:'Ambiente sonoro',formula:'Nota',
+  intro:'Nivel de ruido. Si no tienes sonómetro, usa la prueba de conversación a 1 m.',
+  why:'<p>La prueba de conversación a 1 m es una estimación práctica del nivel en dB(A). Si hay que levantar la voz, el ruido ya está cerca de 80 dB(A).</p><p>En la normativa europea (RD 286/2006): 80 dB(A) es el valor inferior de acción (informar, ofrecer protectores), 85 dB(A) el superior (protectores obligatorios, programa de reducción) y 87 dB(A) el límite que no se puede superar. Además el ruido interfiere con la comunicación y la concentración mucho antes de dañar el oído.</p><p class="ref">RD 286/2006; Grandjean y Kroemer (ruido); Mondelo et al., Ergonomía 1.</p>',
+  calc:v=>v.N,show:v=>'Nota',
+  factors:[{k:'N',name:'Nivel de ruido',type:'radio',wide:true,hint:'Conversación a 1 m · impresión · dB(A)',options:[
+    R('d0','Imposible · dolor, ruidos muy importantes · > 110 dB(A)',0),R('d0b','Posible gritando · ruidos muy importantes · 110 dB(A)',0),
+    R('d1','Difícil en voz alta · ruidos importantes · 105 dB(A)',1),R('d2','Difícil en voz alta · ruidos importantes · 100 dB(A)',2),R('d3','Difícil en voz alta · ruidos importantes · 95 dB(A)',3),R('d4','Difícil en voz alta · ruidos fuertes · 90 dB(A)',4),
+    R('d5','Solo en voz normal · ruidos fuertes · 85 dB(A)',5),R('d6','Solo en voz normal · ruidos comunes · 80 dB(A)',6),R('d7','Solo en voz normal · ruidos comunes · 75 dB(A)',7),
+    R('d8','Normal · ruidos comunes · 70 dB(A)',8),R('d9','Normal · ruidos comunes · 65 dB(A)',9),R('d10','Muy fácil · calma · ≤ 60 dB(A)',10)],
+   rec:'Reducir el ruido en la fuente (mantenimiento, encapsulado) y, si supera 80 dB(A), medir y proteger.'}]},
+/* 16 */{id:'s16',n:16,title:'Ambiente térmico',formula:'A + B + C',
+  intro:'Estimación del confort térmico para un hombre activo, corrientes de aire y radiación de calor.',
+  why:'<p>La temperatura confortable depende de la actividad física: cuanto más esfuerzo, más fresco debe estar el ambiente. Tabla de referencia de la ficha:</p><table class="ref-tbl"><tr><th>Trabajo físico</th><th>Temperatura ambiente</th></tr><tr><td>Importante</td><td>15 °C ó 27 °C</td></tr><tr><td>Medio</td><td>18 °C ó 25 °C</td></tr><tr><td>Ligero</td><td>20 °C ó 23 °C</td></tr><tr><td>Oficina</td><td>22 °C</td></tr></table><p>Como contraste, el RD 486/1997 (Anexo III) fija 17–27 °C para trabajo sedentario y 14–25 °C para trabajo ligero. El confort también depende de la humedad, la velocidad del aire, la ropa y las superficies calientes (modelo de Fanger, ISO 7730).</p><p class="ref">RD 486/1997, Anexo III; Grandjean y Kroemer (clima interior).</p>',
+  calc:v=>v.A+v.B+v.C,show:v=>`${f(v.A)} + ${f(v.B)} + ${f(v.C)}`,
+  factors:[
+   {k:'A',name:'Estimación por un hombre activo',type:'radio',hint:'Elige una',options:[
+     R('t10','Temperatura agradable y constante',10),R('t8','Temperatura válida, pero variaciones poco agradables',8),R('t6','Cambios inestables que obligan a cambiar de ropa',6),
+     R('t4','Temperatura mal soportada y constante, trajes especiales',4),R('t2','Temperatura insoportable, cambios muy grandes',2)],
+    rec:'Estabilizar la temperatura (ventilación, climatización, aislamiento) según la actividad física.'},
+   {k:'B',name:'Corrientes de aire',type:'check',hint:'Marca si ocurre (resta)',options:[R('b','Corrientes de aire desagradables, frías o calientes',-1)],rec:'Eliminar o desviar las corrientes de aire sobre el puesto.'},
+   {k:'C',name:'Radiación de calor',type:'radio',hint:'Hornos, superficies calientes, sol',options:[R('c0','Sin radiación significativa',0),R('c1','Radiación significativa',-1),R('c2','Radiación muy importante',-2)],rec:'Apantallar las fuentes de calor radiante.'}]},
+/* 17 */{id:'s17',n:17,title:'Vibraciones',formula:'Nota',
+  intro:'Vibraciones transmitidas a las manos (herramientas) o a todo el cuerpo (vehículos, plataformas).',
+  why:'<p>Mano-brazo: el valor de acción es 2,5 m/s² y el límite 5 m/s² (exposición diaria de 8 h). Cuerpo entero: acción 0,5 m/s² y límite 1,15 m/s². Así se interpreta “vibraciones importantes (marco normativo)” de la ficha.</p><p class="ref">RD 1311/2005 (Directiva 2002/44/CE); Grandjean y Kroemer.</p>',
+  calc:v=>v.N,show:v=>'Nota',
+  factors:[{k:'N',name:'Nivel de vibración',type:'radio',hint:'Elige una',options:[R('v2','Vibraciones peligrosas o muy importantes',2),R('v4','Vibraciones importantes (marco normativo)',4),R('v6','Vibraciones incómodas',6),R('v8','Vibraciones débiles',8),R('v10','Sin vibraciones',10)],
+   rec:'Usar herramientas o asientos antivibratorios y limitar el tiempo de exposición.'}]},
+/* 18 */{id:'s18',n:18,title:'Ambientes atmosféricos',formula:'Nota',
+  intro:'Gases, polvo, olores, humos y nieblas en el aire del puesto.',
+  why:'<p>La exposición a contaminantes se compara con los valores límite ambientales (en España, los Límites de Exposición Profesional del INSST). La prevención va en este orden: eliminar en la fuente, extracción localizada, ventilación general y, al final, protección personal.</p><p class="ref">INSST, Límites de exposición profesional para agentes químicos; Mondelo et al., Ergonomía 1.</p>',
+  calc:v=>v.N,show:v=>'Nota',
+  factors:[{k:'N',name:'Tipo de ambiente',type:'radio',hint:'Elige una',options:[R('a2','Altamente contaminado, tóxico',2),R('a4','Contaminado, no tóxico, continuo',4),R('a6','Contaminado, no tóxico, intermitente',6),R('a8','Ligeramente contaminado, no tóxico, puntual',8),R('a10','Sin contaminación',10)],
+   rec:'Instalar extracción localizada y mejorar la ventilación general.'}]},
+/* 19 */{id:'s19',n:19,title:'Ambiente luminoso',formula:'A + B + C',
+  intro:'Nivel y distribución de la iluminación, contraste, deslumbramientos y luz natural.',
+  why:'<p>Niveles mínimos del RD 486/1997 (Anexo IV) según la exigencia visual: 100 lux baja, 200 lux moderada, 500 lux alta y 1000 lux muy alta. Pero no basta con la cantidad: importan la uniformidad (sin sombras), el contraste entre la pieza y el fondo, y la ausencia de deslumbramientos.</p><p>La ficha penaliza la iluminación artificial constante porque la luz natural es preferible para el bienestar y el ritmo biológico.</p><p class="ref">RD 486/1997, Anexo IV; Grandjean y Kroemer (iluminación).</p>',
+  calc:v=>v.A+v.B+v.C,show:v=>`${f(v.A)} + ${f(v.B)} + ${f(v.C)}`,
+  factors:[
+   {k:'A',name:'Nivel de iluminación y contraste',type:'matrix',wide:true,hint:'Nivel (fila) × contraste (columna)',corner:'Nivel \\ contraste',
+    rows:['Muy aceptable, bien distribuido, homogéneo','Medio: sombras, variaciones en la distribución','Bajo o insuficiente'],cols:['Bueno','Malo'],vals:[[10,8],[6,4],[2,0]],
+    rec:'Aumentar y uniformizar la iluminación sobre el plano de trabajo y mejorar el contraste.'},
+   {k:'B',name:'Deslumbramiento',type:'check',hint:'Marca si ocurre (resta)',options:[R('g','Deslumbramiento directo o indirecto',-1)],rec:'Eliminar deslumbramientos: difusores, reorientar luminarias, superficies mate.'},
+   {k:'C',name:'Luz natural',type:'check',hint:'Marca si ocurre (resta)',options:[R('c','Iluminación artificial constante',-1)],rec:'Aprovechar la luz natural donde sea posible.'}]},
+/* 20 */{id:'s20',n:20,title:'Ambiente social',formula:'Suma de mejoras desde 0',
+  intro:'Suma las formas de participación y las mejoras que existen en la empresa. Se parte de 0.',
+  why:'<p>La <b>ergonomía participativa</b> involucra a los trabajadores en el diseño de su puesto y su entorno. Las personas que participan aceptan mejor los cambios y aportan soluciones que el técnico no ve. Los servicios cercanos (baños, vestuarios, zona de descanso) muestran la atención de la empresa a las personas.</p><p class="ref">Noro e Imada (1991); Mondelo et al., Ergonomía 1.</p>',
+  calc:v=>v.A+v.B,show:v=>`${f(v.A)} + ${f(v.B)}`,
+  factors:[
+   {k:'A',name:'Tipos de participación',type:'check',bonus:true,hint:'Marca todo lo que exista (suma)',options:[
+     R('p1','Pinturas de máquinas, techos, suelos, paredes limpias',0.5),R('p2','Participación del personal en la distribución del taller y la organización del trabajo',1),
+     R('p3','Participación en el diseño de vestuarios, baños y zonas de descanso',1),R('p4','Participación en la decoración de los talleres',0.5),
+     R('p5','Participación en la resolución de problemas con la jefatura (seguridad, calidad, condiciones de trabajo)',2),R('p6','Participación en la gestión de la producción (grupos, círculos de mejora)',0.5)],
+    rec:'Abrir canales de participación: círculos de mejora y resolución de problemas con la jefatura.'},
+   {k:'B',name:'Tipos de mejoras',type:'check',bonus:true,hint:'Marca todo lo que exista (suma)',options:[
+     R('m1','Horarios acondicionados',1.5),R('m2','Vestuarios a menos de 50 m',0.5),R('m3','Baños a menos de 20 m',0.5),
+     R('m4','Zona de descanso equidistante de los puestos (a menos de 20 m)',1),R('m5','Vista y acceso exteriores acondicionados',0.5),R('m6','Talleres bien iluminados, espaciosos y bien diseñados',1)],
+    rec:'Acercar servicios (baños, zona de descanso) y mejorar el diseño general del taller.'}]}
+];
+
+/* ---------- estado ---------- */
+function blank(){const sel={};SECTIONS.forEach(s=>{sel[s.id]={};s.factors.forEach(fa=>{sel[s.id][fa.k]=fa.type==='check'?[]:null})});return {meta:{},sel,na:{}}}
+const EXAMPLE=(()=>{const b=blank();b.example=true;b.meta={puesto:'Ensamble de arneses (ejemplo)',area:'Línea 2',eval:'',fecha:''};
+ Object.assign(b.sel,{s1:{A:'a8',B:['b4'],C:'c6',D:['d4']},s2:{C:'pc1',A:'h1300',B:'h1500',D:'n10',E:'e2'},s3:{A:'t6',B:'g2',C:[]},
+  s4:{A1:'na',A2:'l1300',B:'z1',C:[],D:'fm'},s5:{A:'3,1',B:'p8'},s6:{A:'o0',B:'o1',C:'o0',D:'o0',E:'o1',F:'o0'},
+  s7:{A:'c4',B:'k3',C:'0,2'},s8:{A:'r4',B:'f2',C:['c1','c2'],D:'d0'},s9:{A:'1,1',B:['b2']},s10:{A:'3,0',B:'0,1',C:'g1',D:'d0'},
+  s11:{N:'m4'},s12:{N:'r4'},s13:{N:'i8'},s14:{A:'2,3',B:'1,3',C:[]},s15:{N:'d5'},s16:{A:'t8',B:[],C:'c0'},s17:{N:'v8'},s18:{N:'a8'},
+  s19:{A:'1,0',B:['g'],C:['c']},s20:{A:['p1'],B:['m2','m3']}});return b})();
+let S=load()||clone(EXAMPLE);
+function clone(o){return JSON.parse(JSON.stringify(o))}
+function load(){try{const r=localStorage.getItem('apact-v2');if(!r)return null;const o=JSON.parse(r);const b=blank();SECTIONS.forEach(s=>{o.sel[s.id]=Object.assign(b.sel[s.id],o.sel[s.id]||{})});o.na=o.na||{};return o}catch(e){return null}}
+function save(){try{localStorage.setItem('apact-v2',JSON.stringify(S))}catch(e){}}
+function f(x){if(x===null||x===undefined||isNaN(x))return '?';return (Math.round(x*100)/100).toString().replace('.',',').replace('-','−')}
+function sgn(p){return p===null?'N/A':(p>0?'+':'')+f(p)}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+/* valor de un factor: número, undefined = no aplica, null = sin responder */
+function fval(sec,fa){
+  const v=S.sel[sec.id][fa.k];
+  if(fa.type==='check')return (v||[]).reduce((s,id)=>s+((fa.options.find(o=>o.id===id)||{p:0}).p),0);
+  if(v==null)return null;
+  if(fa.type==='radio'){const o=fa.options.find(o=>o.id===v);if(!o)return null;return o.na?undefined:o.p}
+  if(fa.type==='matrix'){if(v==='na')return 0;const [r,c]=v.split(',').map(Number);const x=fa.vals[r]&&fa.vals[r][c];return x==null?null:x}
+}
+function score(sec){
+  if(sec.optional&&S.na[sec.id])return {na:true};
+  const v={},missing=[];
+  sec.factors.forEach(fa=>{const x=fval(sec,fa);if(x===null)missing.push(fa.k);v[fa.k]=x});
+  if(sec.needOne&&sec.needOne.every(k=>v[k]===undefined))missing.push('A (al menos un tipo de control)');
+  if(missing.length)return {v,missing,raw:null,score:null};
+  const raw=sec.calc(v);return {v,missing,raw,score:Math.max(0,Math.min(10,raw))};
+}
+function band(s){if(s==null)return null;return s>=8?['p-good','Satisfactorio','var(--good)']:s>=5?['p-warn','Mejorable','var(--warn)']:['p-bad','Deficiente','var(--bad)']}
+
+/* ---------- render ---------- */
+function render(){
+  const root=document.getElementById('sections');root.innerHTML='';
+  SECTIONS.forEach(sec=>{
+    const el=document.createElement('section');el.className='sec'+(sec.optional&&S.na[sec.id]?' is-na':'');el.id='sec-'+sec.id;
+    el.innerHTML=`<div class="sec-head"><h2><span class="n">${sec.n}</span>${sec.title}</h2><div class="formula" id="fx-${sec.id}"></div></div>
+      <div class="sec-sub"><p class="sec-intro">${sec.intro}</p>${sec.optional?`<label class="na-toggle" for="na-${sec.id}"><input type="checkbox" id="na-${sec.id}" ${S.na[sec.id]?'checked':''}> No aplica en este puesto</label>`:''}</div>
+      ${sec.why?`<details class="sec-why"><summary>Teoría de esta sección</summary><div>${sec.why}</div></details>`:''}<div class="factors"></div>`;
+    const box=el.querySelector('.factors');
+    sec.factors.forEach(fa=>box.appendChild(renderFactor(sec,fa)));
+    const na=el.querySelector('#na-'+sec.id);
+    if(na)na.addEventListener('change',()=>{S.na[sec.id]=na.checked;el.classList.toggle('is-na',na.checked);touched();update()});
+    root.appendChild(el);
+  });
+  ['puesto','area','eval','fecha'].forEach(k=>{document.getElementById('m-'+k).value=S.meta[k]||(k==='fecha'?new Date().toISOString().slice(0,10):'')});
+  document.getElementById('exampleBanner').hidden=!S.example;
+  const tb=document.querySelector('#formTable tbody');
+  tb.innerHTML=SECTIONS.map(s=>`<tr><td class="num">${s.n}</td><td>${s.title}</td><td class="num">${s.formula}</td><td>${s.factors.map(fa=>`${fa.k}: ${fa.name}`).join('<br>')}</td></tr>`).join('');
+  update();
+}
+function renderFactor(sec,fa){
+  const fs=document.createElement('fieldset');fs.className='factor'+(fa.wide?' wide':'');
+  const name=`${sec.id}-${fa.k}`;const cur=S.sel[sec.id][fa.k];
+  let h=`<div class="f-head"><div><span class="lg">${fa.k}. ${fa.name}</span><small>${fa.hint}</small></div><span class="nota" id="nota-${name}">–</span></div>`;
+  if(fa.type==='matrix'){
+    h+=`<div class="mx-wrap"><table class="mx"><thead><tr><th>${fa.corner}</th>${fa.cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>`;
+    fa.rows.forEach((r,ri)=>{h+=`<tr><th class="rh">${r}</th>`+fa.cols.map((c,ci)=>{const x=fa.vals[ri][ci];if(x==null)return '<td class="x" title="No admisible">×</td>';
+      return `<td><button type="button" data-cell="${ri},${ci}" aria-pressed="${cur===ri+','+ci}" aria-label="${esc(r)}, ${esc(c)}: ${f(x)}">${sgn(x).replace('+','')}</button></td>`}).join('')+'</tr>'});
+    h+='</tbody></table></div>';
+    if(fa.naLabel)h+=`<label class="mx-na" for="${name}-na"><input type="checkbox" id="${name}-na" ${cur==='na'?'checked':''}> ${fa.naLabel}</label>`;
+    if(fa.note)h+=`<p class="note">${fa.note}</p>`;
+  }else{
+    h+='<div class="opts">';
+    fa.options.forEach(o=>{const on=fa.type==='radio'?cur===o.id:(cur||[]).includes(o.id);const id=`${name}-${o.id}`;
+      h+=`<label class="opt${on?' on':''}" for="${id}"><input type="${fa.type==='radio'?'radio':'checkbox'}" name="${name}" id="${id}" value="${o.id}" ${on?'checked':''}><span>${o.g?`<span class="grp">${o.g}</span>`:''}${o.t}</span><span class="pts">${sgn(o.p)}</span></label>`});
+    h+='</div>';
+  }
+  if(fa.why)h+=`<details class="why"><summary>¿Por qué importa?</summary><div>${fa.why}</div></details>`;
+  fs.innerHTML=h;
+  fs.addEventListener('click',e=>{const b=e.target.closest('button[data-cell]');if(!b)return;
+    S.sel[sec.id][fa.k]=b.dataset.cell;fs.querySelectorAll('button[data-cell]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    const n=fs.querySelector('.mx-na input');if(n)n.checked=false;touched();update()});
+  fs.addEventListener('change',e=>{const t=e.target;
+    if(fa.type==='matrix'){S.sel[sec.id][fa.k]=t.checked?'na':null;if(t.checked)fs.querySelectorAll('button[data-cell]').forEach(x=>x.setAttribute('aria-pressed','false'))}
+    else if(t.type==='radio')S.sel[sec.id][fa.k]=t.value;
+    else{let a=S.sel[sec.id][fa.k]||[];a=t.checked?[...new Set([...a,t.value])]:a.filter(x=>x!==t.value);S.sel[sec.id][fa.k]=a}
+    fs.querySelectorAll('.opt').forEach(l=>l.classList.toggle('on',l.querySelector('input').checked));touched();update()});
+  return fs;
+}
+function touched(){if(S.example){S.example=false;document.getElementById('exampleBanner').hidden=true}}
+function update(){
+  const prof=document.getElementById('prof');prof.innerHTML='';const vals=[];let done=0,applicable=0;
+  SECTIONS.forEach(sec=>{
+    const r=score(sec);
+    sec.factors.forEach(fa=>{const x=fval(sec,fa);document.getElementById(`nota-${sec.id}-${fa.k}`).textContent=`Nota ${fa.k} = ${x===null?'–':x===undefined?'N/A':f(x)}`});
+    const fx=document.getElementById('fx-'+sec.id);
+    if(r.na)fx.innerHTML=`${sec.formula} · <b>No aplica</b>`;
+    else if(r.score==null)fx.innerHTML=`${sec.formula} · falta ${r.missing.join(', ')}`;
+    else{const cl=r.raw!==r.score?` (limitado a ${f(r.score)})`:'';fx.innerHTML=`${sec.show(r.v)} = <b>${f(r.raw)}</b>${cl}`}
+    if(!r.na){applicable++;if(r.score!=null){done++;vals.push(r.score)}}
+    const b=band(r.score);
+    const row=document.createElement('button');row.type='button';row.className='prow';row.title=`Ir a la sección ${sec.n}`;
+    row.innerHTML=`<span class="pn">${sec.n}</span><span class="pl">${sec.title}</span><span class="track">${[2.5,5,7.5].map(t=>`<span class="tick" style="left:${t*10}%"></span>`).join('')}<span class="fill" style="display:block;width:${(r.score||0)*10}%;background:${b?b[2]:'var(--line)'}"></span></span><span class="pv">${r.na?'N/A':r.score==null?'–':f(r.score)}</span>`;
+    row.addEventListener('click',()=>document.getElementById('sec-'+sec.id).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
+    prof.appendChild(row);
+  });
+  const g=vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:null;
+  document.getElementById('gScore').textContent=g==null?'–':f(Math.round(g*10)/10);
+  document.getElementById('gLabel').textContent=`Promedio de ${done} de ${applicable} secciones evaluadas`;
+  const gp=document.getElementById('gPill');const gb=band(g);gp.className='pill '+(gb?gb[0]:'');gp.textContent=gb?(done<applicable?gb[1]+' (parcial)':gb[1]):'Completa las secciones';
+  renderRecs();save();
+}
+function renderRecs(){
+  const items=[];
+  SECTIONS.forEach(sec=>{const r=score(sec);if(r.na||r.score==null)return;
+    sec.factors.forEach(fa=>{const x=fval(sec,fa);if(x==null)return;
+      let all;if(fa.type==='matrix')all=fa.vals.flat().filter(v=>v!=null);else if(fa.type==='radio')all=fa.options.filter(o=>!o.na).map(o=>o.p);
+      let weak=false,sev=0;
+      if(all){const mx=Math.max(...all),mn=Math.min(...all);weak=x<mx-(mx-mn)*0.25;sev=(mx-x)/((mx-mn)||1)}
+      else if(fa.bonus){const mx=fa.options.reduce((s,o)=>s+o.p,0);weak=x<mx/2;sev=.3*(1-x/mx)}
+      else{weak=x<0;sev=Math.min(1,-x/3)}
+      if(weak)items.push({sev:sev+(10-r.score)/5,html:`<b>${sec.n}${fa.k.length===1&&fa.k!=='N'?fa.k:''} · ${fa.name}:</b> ${fa.rec}`});
+    })});
+  items.sort((a,b)=>b.sev-a.sev);
+  document.getElementById('recs').innerHTML=items.length?items.slice(0,8).map(i=>`<li>${i.html}</li>`).join(''):'<li style="list-style:none;margin-left:-18px;color:var(--muted)">Sin puntos débiles con las opciones marcadas.</li>';
+}
+function summaryText(){
+  const m=S.meta;let t=`EVALUACIÓN APACT\nPuesto: ${m.puesto||'-'} | Área: ${m.area||'-'} | Evaluador: ${m.eval||'-'} | Fecha: ${m.fecha||'-'}\n\nPERFIL DEL PUESTO\n`;
+  const sc=[];
+  SECTIONS.forEach(sec=>{const r=score(sec);
+    t+=`${String(sec.n).padStart(2,' ')}. ${sec.title.padEnd(38,' ')} ${r.na?'No aplica':r.score==null?'incompleta':f(r.score)+' / 10  '+band(r.score)[1]}\n`;
+    if(!r.na&&r.score!=null){sc.push(r.score);t+=`    ${sec.formula}: ${sec.show(r.v)} = ${f(r.raw)}\n`}});
+  if(sc.length)t+=`\nPromedio (${sc.length} secciones): ${f(Math.round(sc.reduce((a,b)=>a+b,0)/sc.length*10)/10)} / 10\n`;
+  return t+'\nPRIORIDADES DE MEJORA\n'+[...document.querySelectorAll('#recs li')].map(li=>'- '+li.textContent).join('\n');
+}
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.hidden=false;clearTimeout(toast._t);toast._t=setTimeout(()=>el.hidden=true,2200)}
+document.getElementById('btnCopy').addEventListener('click',()=>{
+  const txt=summaryText();
+  const fallback=()=>{const c=document.getElementById('recs').parentElement;c.querySelector('textarea')?.remove();const ta=document.createElement('textarea');ta.value=txt;ta.style.cssText='width:100%;height:240px;margin-top:10px;font:12px var(--f-mono);background:var(--bg);color:var(--ink);border:1px solid var(--line)';c.appendChild(ta);ta.select();toast('Selecciona el texto y cópialo')};
+  try{navigator.clipboard.writeText(txt).then(()=>toast('Resumen copiado'),fallback)}catch(e){fallback()}
+});
+document.getElementById('btnNew').addEventListener('click',()=>{S=blank();render();window.scrollTo(0,0);toast('Ficha en blanco')});
+document.getElementById('btnExample').addEventListener('click',()=>{S=clone(EXAMPLE);render();toast('Ejemplo cargado')});
+['puesto','area','eval','fecha'].forEach(k=>document.getElementById('m-'+k).addEventListener('input',e=>{S.meta[k]=e.target.value;save()}));
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.view)));
+function show(v){['evaluar','como','teoria'].forEach(x=>{document.getElementById('view-'+x).hidden=x!==v;document.getElementById('tab-'+x).setAttribute('aria-selected',x===v)});try{if(location.hash!=='#'+v)history.replaceState(null,'','#'+v)}catch(e){}}
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['evaluar','como','teoria'].includes(h))show(h)});
+render();
+{const h=location.hash.slice(1);if(['como','teoria'].includes(h))show(h)}
+</script>
+
+</body></html>
